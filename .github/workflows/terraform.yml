@@ -1,5 +1,7 @@
 name: Terraform Infrastructure
 
+# This workflow handles Terraform operations for the development environment.
+# GitHub Actions workflow for managing Terraform infrastructure
 # PR to main        → plan only
 # Push/merge to main → plan (auto) → approval gate → apply
 # Manual dispatch    → plan, apply, or destroy dev environment
