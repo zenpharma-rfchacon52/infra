@@ -13,5 +13,9 @@ variable "jwt_secret" {
 variable "github_org" {
   description = "GitHub username or organization that owns frontend and backend"
   type        = string
+<<<<<<< HEAD
   default     = "zenpharma-rfchacon52"
+=======
+  default     = "rfchacon52"
+>>>>>>> c689b1de794d969ab1f959d2bd9c5e403c70a7ea
 }

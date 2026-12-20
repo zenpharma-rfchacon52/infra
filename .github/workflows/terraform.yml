@@ -136,7 +136,16 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Terraform Init
-        run: terraform init
+        run: |
+          for attempt in 1 2 3; do
+            if terraform init; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep $((attempt * 10))
+          done
 
       - name: Download plan file
         uses: actions/download-artifact@v7
@@ -150,11 +159,6 @@ jobs:
             -auto-approve \
             -no-color \
             tfplan
-
-      - name: Release state lock on failure
-        if: failure() || cancelled()
-        run: |
-          aws s3 rm s3://${{ vars.TF_STATE_BUCKET }}/envs/dev/terraform.tfstate.tflock || true
 
   # ── Destroy ───────────────────────────────────────────────────────────────
   destroy:
