@@ -5,6 +5,10 @@ module "eks" {
   name               = "${var.project}-${var.env}-cluster"
   kubernetes_version = var.kubernetes_version
 
+  compute_config = {
+    enabled = false
+   }
+
   vpc_id     = var.vpc_id
   subnet_ids = var.subnet_ids
 
