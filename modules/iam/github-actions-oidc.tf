@@ -26,6 +26,19 @@ resource "aws_iam_openid_connect_provider" "github_actions" {
   }
 }
 
+locals {
+  # GitHub issues either "repo:org/name" or, with immutable subject claims,
+  # "repo:org@<org_id>/name@<repo_id>", so both forms must be trusted.
+  github_subjects = flatten([
+    for repo in ["frontend", "backend"] : [
+      for prefix in ["repo:${var.github_org}/${repo}", "repo:${var.github_org}@*/${repo}@*"] : [
+        for suffix in ["ref:refs/heads/main", "ref:refs/heads/develop", "pull_request", "environment:*"] :
+        "${prefix}:${suffix}"
+      ]
+    ]
+  ])
+}
+
 data "aws_iam_policy_document" "github_actions_assume_role" {
   statement {
     actions = ["sts:AssumeRoleWithWebIdentity"]
@@ -45,16 +58,7 @@ data "aws_iam_policy_document" "github_actions_assume_role" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values = [
-        "repo:${var.github_org}/frontend:ref:refs/heads/main",
-        "repo:${var.github_org}/frontend:ref:refs/heads/develop",
-        "repo:${var.github_org}/frontend:pull_request",
-        "repo:${var.github_org}/frontend:environment:*",
-        "repo:${var.github_org}/backend:ref:refs/heads/main",
-        "repo:${var.github_org}/backend:ref:refs/heads/develop",
-        "repo:${var.github_org}/backend:pull_request",
-        "repo:${var.github_org}/backend:environment:*"
-      ]
+      values   = local.github_subjects
     }
   }
 }
