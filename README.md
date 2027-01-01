@@ -142,6 +142,16 @@ Modules share data via outputs — for example, `module.eks.oidc_provider_arn` i
 into `module.iam` so the IAM trust policy references the exact OIDC provider created
 for this cluster, not a hardcoded ARN.
 
+The dev environment fetches each module from this repository at the Git tag specified
+in its `source` URL. Tags refer to whole-repository commits. To release a module change,
+commit it, create and push a new tag, then update the relevant dev module's `ref` and
+run `terraform init` and `terraform plan`. Local edits under `modules/` do not affect
+the dev environment until a new tag is referenced. Protect release tags from being
+moved; use a full commit SHA instead of a tag if an immutable reference is required.
+
+These Git refs pin the wrapper modules, not their external registry dependencies. The
+registry version constraints inside the tagged wrappers still determine those versions.
+
 ---
 
 ### Network Traffic Flow

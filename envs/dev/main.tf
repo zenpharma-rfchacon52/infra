@@ -8,7 +8,7 @@ locals {
 data "aws_caller_identity" "current" {}
 
 module "vpc" {
-  source = "../../modules/vpc"
+  source = "git::https://github.com/zenpharma-rfchacon52/infra.git//modules/vpc?ref=v1.0.0"
 
   project               = local.project
   env                   = local.env
@@ -21,7 +21,7 @@ module "vpc" {
 
 
 module "eks" {
-  source = "../../modules/eks"
+  source = "git::https://github.com/zenpharma-rfchacon52/infra.git//modules/eks?ref=v1.0.0"
 
   project            = local.project
   env                = local.env
@@ -36,7 +36,7 @@ module "eks" {
 
 
 module "rds" {
-  source = "../../modules/rds"
+  source = "git::https://github.com/zenpharma-rfchacon52/infra.git//modules/rds?ref=v1.0.0"
 
   project                    = local.project
   env                        = local.env
@@ -48,7 +48,7 @@ module "rds" {
 }
 
 module "ecr" {
-  source = "../../modules/ecr"
+  source = "git::https://github.com/zenpharma-rfchacon52/infra.git//modules/ecr?ref=v1.0.0"
 
   project = local.project
   env     = local.env
@@ -66,7 +66,7 @@ module "ecr" {
 }
 
 module "iam" {
-  source = "../../modules/iam"
+  source = "git::https://github.com/zenpharma-rfchacon52/infra.git//modules/iam?ref=v1.0.0"
 
   project           = local.project
   env               = local.env
@@ -77,7 +77,7 @@ module "iam" {
 }
 
 module "secrets_manager" {
-  source = "../../modules/secrets-manager"
+  source = "git::https://github.com/zenpharma-rfchacon52/infra.git//modules/secrets-manager?ref=v1.0.0"
 
   project     = local.project
   env         = local.env
